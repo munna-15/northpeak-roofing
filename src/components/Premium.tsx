@@ -1,7 +1,7 @@
 "use client";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { FiCamera, FiCheck, FiFileText, FiMapPin, FiSearch, FiShield, FiTool } from "react-icons/fi";
+import { FiCamera, FiCheck, FiFileText, FiClock, FiMapPin, FiSearch, FiShield, FiTool } from "react-icons/fi";
 import { site } from "@/config/site.config";
 import { Button, Photo } from "./ui";
 
@@ -26,63 +26,72 @@ function Parallax({ image, priority, from }: { image: typeof site.hero.image; pr
 export function Hero() {
   const h = site.hero;
   return (
-    <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden text-white">
+    <section className="relative isolate flex min-h-[92svh] items-end text-white">
       <Parallax image={h.image} from="top" priority />
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-overlay via-overlay/60 to-overlay/20" />
-      <div className="wrap pb-36 pt-36">
-        <h1 className="max-w-4xl text-[2.5rem] sm:text-6xl lg:text-7xl">{h.title}</h1>
-        <p className="mt-6 max-w-xl text-lg text-white/80">{site.description}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={site.cta.href} variant="accent">{site.cta.quote}</Button>
-          <a href={tel} className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-8 font-bold backdrop-blur transition hover:bg-white hover:text-ink">{site.phone}</a>
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-overlay/90 via-overlay/55 to-overlay/10" />
+      <div className="wrap grid items-end gap-10 pb-28 pt-44 md:pb-32 lg:grid-cols-[1.6fr_1fr]">
+        <div>
+          <h1 className="max-w-2xl text-[2.5rem] leading-[1.05] md:text-6xl">{h.title}</h1>
+          <p className="mt-6 max-w-lg text-lg text-white/85 md:text-xl">Repairs, replacements and inspections for homes and businesses across {site.city}, with a written quote before any work starts.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={site.cta.href} variant="accent">{site.cta.quote}</Button>
+            <a href={tel} className="inline-flex min-h-12 items-center rounded-full border border-white/50 px-8 font-bold backdrop-blur transition hover:bg-white hover:text-ink">Call {site.phone}</a>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-bold">
+            {["Written quotes", "Photo-documented work", `Open ${site.hours}`].map((t) => <li key={t} className="flex items-center gap-2"><FiCheck aria-hidden className="text-accent" />{t}</li>)}
+          </ul>
         </div>
+        <aside className="hidden rounded-3xl border border-white/25 bg-white/10 p-8 backdrop-blur-md lg:block">
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">What a first visit looks like</p>
+          <ol className="mt-5 space-y-4 text-lg">
+            {["We inspect your roof", "We photograph any problem areas", "You get a written quote"].map((t, i) => <li key={t} className="flex gap-4"><span className="font-display font-bold text-accent">0{i + 1}</span>{t}</li>)}
+          </ol>
+        </aside>
       </div>
     </section>
   );
 }
 
+const statIcons = [FiSearch, FiMapPin, FiClock, FiFileText];
+
 export function Stats() {
   return (
-    <div className="wrap relative z-10 -mt-20">
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line shadow-2xl lg:grid-cols-4">
-        {site.stats.map((s) => (
-          <li key={s.label} className="bg-bg p-6 md:p-9">
-            <p className="font-display text-3xl font-bold text-accent md:text-5xl">{s.value}</p>
-            <p className="mt-2 text-sm text-muted md:text-base">{s.label}</p>
-          </li>
-        ))}
+    <div className="wrap relative z-10 -mt-14 md:-mt-16">
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line shadow-2xl ring-1 ring-line lg:grid-cols-4">
+        {site.stats.map((s, i) => {
+          const Icon = statIcons[i];
+          return (
+            <li key={s.label} className="flex flex-col gap-4 bg-bg p-5 sm:flex-row sm:items-center sm:gap-5 md:p-8">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/10 text-2xl text-accent md:size-14"><Icon aria-hidden /></span>
+              <div>
+                <p className="font-display text-3xl font-bold leading-none text-primary md:text-4xl">{s.value}</p>
+                <p className="mt-1.5 text-sm leading-snug text-muted">{s.label}</p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
 }
 
-const featureIcons = [FiCamera, FiFileText, FiMapPin, FiSearch, FiShield, FiTool];
-
-export function Features() {
+export function Story() {
+  const t = site.story;
   return (
-    <section className="wrap py-28">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="max-w-2xl">{site.why.title}</h2>
-        <p className="max-w-sm text-lg text-muted">{site.why.text}</p>
+    <section id="about" className="wrap grid items-center gap-14 py-28 lg:grid-cols-2">
+      <div className="relative pb-10 pr-10">
+        <div aria-hidden className="absolute bottom-0 right-0 size-3/4 rounded-3xl bg-accent" />
+        <Photo {...t.image} className="relative aspect-[4/5] w-full rounded-3xl shadow-2xl" />
       </div>
-      <ul className="mt-12 grid gap-5 lg:grid-cols-3">
-        {site.features.map((f, i) => {
-          const Icon = featureIcons[i];
-          return (
-            <li key={f.title} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "bg-primary text-white lg:row-span-2" : i === 3 ? "bg-accent text-white lg:col-span-2" : "bg-surface"}`}>
-              <Icon aria-hidden className={`size-9 ${i === 3 ? "" : "text-accent"}`} />
-              <h3 className="mt-8 text-2xl">{f.title}</h3>
-              <p className="mt-3 max-w-md text-lg leading-relaxed opacity-80">{f.text}</p>
-              {i === 0 && (
-                <dl className="mt-10 rounded-2xl bg-white p-5 text-ink">
-                  <p className="mb-2 font-bold">Sample inspection report</p>
-                  {site.why.report.map(([part, status]) => <div key={part} className="flex justify-between gap-3 border-t border-line py-3"><dt>{part}</dt><dd className="font-bold text-accent">{status}</dd></div>)}
-                </dl>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div>
+        <p className="font-bold uppercase tracking-widest text-accent">{t.kicker}</p>
+        <h2 className="mt-3">{t.title}</h2>
+        {t.paragraphs.map((p) => <p key={p} className="mt-5 text-lg leading-relaxed text-muted">{p}</p>)}
+        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          {t.values.map(([name, text]) => <li key={name} className="border-t-2 border-accent pt-4"><h3 className="text-xl">{name}</h3><p className="mt-1 text-sm text-muted">{text}</p></li>)}
+        </ul>
+        <Button href="#contact" variant="accent" className="mt-10">{t.button}</Button>
+      </div>
     </section>
   );
 }

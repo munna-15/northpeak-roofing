@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { FaClock, FaEnvelope, FaPhone } from "react-icons/fa6";
 import { site, type SectionId } from "@/config/site.config";
-import { Cta, Features, Hero, Materials, Process, Gallery, Included, RoofCheck, Solutions, Stats } from "./Premium";
+import { Cta, Story, Hero, Materials, Process, Gallery, Included, RoofCheck, Solutions, Stats } from "./Premium";
 import { ContactForm } from "./ContactForm";
 
 const Title = ({ children }: { children: ReactNode }) => <h2 className="mb-10 text-center">{children}</h2>;
@@ -46,4 +46,4 @@ function Contact() {
   );
 }
 
-export const sections: Record<SectionId, () => ReactNode> = { hero: Hero, stats: Stats, features: Features, solutions: Solutions, check: RoofCheck, included: Included, gallery: Gallery, materials: Materials, process: Process, faq: Faq, contact: Contact, cta: Cta };
+export const sections: Record<SectionId, () => ReactNode> = { hero: Hero, stats: Stats, story: Story, solutions: Solutions, check: RoofCheck, included: Included, gallery: Gallery, materials: Materials, process: Process, faq: Faq, contact: Contact, cta: Cta };

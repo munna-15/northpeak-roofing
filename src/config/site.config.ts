@@ -1,4 +1,4 @@
-export type SectionId = "hero" | "stats" | "features" | "solutions" | "check" | "included" | "gallery" | "materials" | "process" | "faq" | "contact" | "cta";
+export type SectionId = "hero" | "stats" | "story" | "solutions" | "check" | "included" | "gallery" | "materials" | "process" | "faq" | "contact" | "cta";
 type Img = { src: string; alt: string; width: number; height: number };
 const img = (src: string, alt: string, width = 1200, height = 800): Img => ({ src: `/images/${src}`, alt, width, height });
 
@@ -21,7 +21,7 @@ export const site = {
     fonts: { display: "madeforDisplay", body: "madeforText" } as const,
     colors: { bg: "#FFFFFF", surface: "#F6F3EF", text: "#1B2A3A", muted: "#5F6B76", primary: "#1B2A3A", accent: "#D9622B", book: "#D9622B", border: "#E4DDD5", overlay: "#0E1620" },
   },
-  order: ["hero", "stats", "features", "solutions", "check", "included", "gallery", "materials", "process", "faq", "contact", "cta"] as SectionId[],
+  order: ["hero", "stats", "story", "solutions", "check", "included", "gallery", "materials", "process", "faq", "contact", "cta"] as SectionId[],
   nav: [
     { label: "Home", href: "#top" }, { label: "Services", href: "#services" }, { label: "Roof Check", href: "#check" }, { label: "What’s Included", href: "#included" },
     { label: "Projects", href: "#projects" }, { label: "Contact", href: "#contact" },
@@ -35,9 +35,20 @@ export const site = {
     image: img("hero.jpg", "New roof on a suburban home", 1920, 1100),
   },
   stats: [
-    { value: "Free", label: "Roof inspection" }, { value: "4", label: "Cities served around the metro" },
-    { value: "6", label: "Days a week, Monday to Saturday" }, { value: "100%", label: "Written quotes before work starts" },
+    { value: "Free", label: "Roof inspections" }, { value: "4", label: "Cities served around the metro" },
+    { value: "6 days", label: "Open Monday to Saturday" }, { value: "100%", label: "Written quotes before work" },
   ],
+  /* DEMO CONTENT: replace this story with the client's real history, team and photo. */
+  story: {
+    kicker: "Our story", title: "A Roofing Company Built on Straight Answers",
+    paragraphs: [
+      "Northpeak started with a simple idea: homeowners shouldn’t have to guess what is wrong with their roof or what a repair will cost.",
+      "So every job begins with an inspection, photos and a written quote. You see the problem, you see the price, and you decide.",
+    ],
+    values: [["Honest advice", "Repair when repair is enough."], ["Clear paperwork", "Written scope before work starts."], ["Clean finish", "We leave your property tidy."]],
+    image: { src: "/images/story.jpg", alt: "The Northpeak crew on a roof", width: 800, height: 1000 },
+    button: "Meet us, get a quote",
+  },
   why: { title: "Know What You’re Paying For", text: "Photos, a written scope and a clean site on every job.", report: [["Shingles", "Hail marks found"], ["Flashing", "Needs sealing"], ["Gutters", "Clear"]] },
   included: {
     title: "What Comes With Your New Roof", text: "In plain words, what our crew does and why it matters to you.",
